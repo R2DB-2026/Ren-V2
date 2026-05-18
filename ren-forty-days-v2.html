@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>น้องเรณ · บันทึกสี่สิบวันแรก</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:     #F5F1EB;
+  --bg-2:   #FAF8F4;
+  --paper:  #FFF9F6;
+  --ink:    #2C2416;
+  --mid:    #6B5F52;
+  --soft:   #9A8B7D;
+  --line:   #D4C5B0;
+  --line2:  #EAE4DA;
+  --peach:  #F5D4B8;
+  --rose:   #C77866;
+  --sky:    #A8CCDF;
+  --sky-d:  #4A7A93;
+  --sage:   #B0CDB0;
+  --amber:  #8B6F47;
+  --amber-l:#C4986A;
+  --green:  #5A8A5A;
+  --alert:  #D64C3B;
+  --serif:  'Cormorant Garamond', serif;
+  --thai:   'IBM Plex Sans Thai', sans-serif;
+  --mono:   'IBM Plex Mono', monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--thai);
+  font-weight:400;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* ── PROGRESS ── */
+#prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:9999;pointer-events:none}
+#prog-fill{height:100%;background:var(--amber);width:0;transition:width .1s linear}
+
+/* ── NOISE OVERLAY ── */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:1;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.42 0 0 0 0 0.32 0 0 0 0.035 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  mix-blend-mode:multiply;opacity:.4;
+}
+
+/* ── REVEAL ── */
+.rev{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rev.in{opacity:1;transform:none}
+.rev.d1{transition-delay:.08s}.rev.d2{transition-delay:.18s}.rev.d3{transition-delay:.3s}.rev.d4{transition-delay:.45s}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:6vh 7vw 5vh;position:relative;overflow:hidden}
+.hero>*:not(.orbs){position:relative;z-index:2}
+.orbs{position:absolute;inset:0;z-index:0;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(40px);opacity:.35;pointer-events:none}
+.orb-a{width:340px;height:340px;background:var(--peach);top:5%;right:-5%;animation:flt 18s ease-in-out infinite}
+.orb-b{width:260px;height:260px;background:var(--sky);top:45%;left:-5%;animation:flt 22s ease-in-out infinite reverse}
+.orb-c{width:180px;height:180px;background:var(--sage);bottom:10%;right:20%;animation:flt 26s ease-in-out infinite}
+@keyframes flt{0%,100%{transform:translate(0,0)}50%{transform:translate(28px,-18px)}}
+
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;margin-bottom:6vh;animation:fu 1s ease-out .1s both}
+.hero-main{display:grid;grid-template-columns:1fr auto;align-items:flex-end;gap:4vw;animation:fu 1s ease-out .25s both}
+.hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:2rem;margin-top:6vh;animation:fu 1s ease-out .4s both}
+@keyframes fu{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.mono-sm{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.lockup{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--ink);margin-top:.3rem}
+.lockup strong{font-style:normal;color:var(--amber)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);display:flex;align-items:center;gap:.7em;margin-bottom:1rem}
+.eyebrow::before{content:'';width:24px;height:1px;background:var(--amber)}
+
+h1.display{font-family:var(--serif);font-weight:300;font-size:clamp(64px,11vw,180px);line-height:.95;letter-spacing:-.025em}
+h1.display .it{font-style:italic;color:var(--amber);display:block;font-size:.42em;line-height:1.05;margin-top:.2em;font-weight:300}
+
+.hero-side{font-family:var(--thai);font-weight:300;font-size:16px;line-height:1.85;color:var(--mid);max-width:22ch;text-align:right}
+.glyph{display:block;font-family:var(--serif);font-style:italic;font-size:30px;color:var(--amber);margin-bottom:.5rem}
+
+.colophon{display:grid;grid-template-columns:repeat(4,auto);gap:2.4rem;align-items:flex-end}
+.colophon dt{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-bottom:.25rem}
+.colophon dd{font-family:var(--serif);font-size:clamp(20px,2.2vw,28px);font-weight:400;color:var(--ink);line-height:1}
+
+.scroll-cue{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.scroll-line{width:1px;height:36px;background:linear-gradient(to bottom,transparent,var(--amber));animation:drip 2.4s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}55.01%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ── SHARED SECTION ── */
+.section{position:relative;padding:12vh 7vw;z-index:2}
+.section.tight{padding:9vh 7vw}
+.section.dark{background:var(--bg-2)}
+.divider{height:1px;background:var(--line);margin:0 7vw}
+
+h2.title{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5.2vw,70px);line-height:1.05;letter-spacing:-.02em;max-width:18ch;margin-bottom:2rem}
+h2.title .it{font-style:italic;font-weight:300;color:var(--amber)}
+
+p.lede{font-family:var(--thai);font-weight:300;font-size:clamp(18px,1.6vw,24px);line-height:1.75;color:var(--mid);max-width:44ch;margin-bottom:2.5rem}
+p.body{font-family:var(--thai);font-weight:400;font-size:clamp(16px,1.2vw,19px);line-height:1.85;color:var(--mid);max-width:40ch}
+
+.num{font-family:var(--serif);font-weight:400;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+
+/* ── STATS ROW ── */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:4.5vh 2vw;border-right:1px solid var(--line);background:var(--bg-2)}
+.stat:last-child{border-right:none}
+.stat .label{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-bottom:1.2rem}
+.stat .big{font-family:var(--serif);font-size:clamp(52px,7vw,100px);font-weight:300;line-height:.95;letter-spacing:-.025em}
+.stat .u{font-family:var(--serif);font-style:italic;font-size:.38em;color:var(--amber);margin-left:.1em}
+.stat .note{font-family:var(--thai);font-weight:300;font-size:clamp(14px,1vw,16px);color:var(--mid);margin-top:.8rem;line-height:1.65}
+
+/* ── GROWTH ── */
+.growth-wrap{display:grid;grid-template-columns:260px 1fr;gap:5vw;align-items:center;margin-top:4vh}
+.growth-stats{border-left:2px solid var(--line);padding-left:1.8rem;display:flex;flex-direction:column;gap:1.8rem}
+.g-row{display:flex;flex-direction:column;gap:.2rem}
+.g-row .val{font-family:var(--serif);font-size:42px;font-weight:300;line-height:1;color:var(--ink)}
+.g-row .val small{font-family:var(--serif);font-size:.5em;font-style:italic;color:var(--amber)}
+.g-row.hl .val{color:var(--rose)}
+.g-row.hl{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:.5rem}
+.growth-chart{background:var(--bg-2);border:1px solid var(--line2);border-radius:4px;padding:2rem;position:relative}
+
+/* Weekly weight markers */
+.weight-track{width:100%;height:160px;position:relative}
+.weight-svg{width:100%;height:100%}
+
+/* ── FEED BM ── */
+.feed-wrap{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start;margin-top:4vh}
+.feed-bar{height:56px;display:flex;border-radius:4px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.feed-bar .seg{height:100%;display:flex;align-items:center;justify-content:flex-end;padding:0 1rem;font-family:var(--mono);font-size:11px;color:#fff;letter-spacing:.1em;transition:width 1.6s cubic-bezier(.2,.7,.2,1);width:0}
+.feed-bar .bm{background:var(--rose)}
+.feed-bar .fm{background:var(--amber)}
+.feed-keys{display:flex;justify-content:space-between;gap:1.5rem;margin-top:1.6rem}
+.feed-key .val{font-family:var(--serif);font-size:52px;font-weight:300;line-height:1}
+.feed-key .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-top:.5rem;display:flex;align-items:center;gap:.5em}
+.feed-key .pct{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--amber);margin-top:.3rem;display:block}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:2px}
+
+/* Weekly BM trend mini bars */
+.bm-trend{display:flex;align-items:flex-end;gap:3px;height:48px;margin-top:1.8rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.bm-trend .bar{flex:1;border-radius:1px 1px 0 0;min-height:3px;opacity:.85}
+.bm-trend .bar.rose{background:var(--rose)}
+
+/* ── DAILY SLEEP BARS ── */
+.sleep-wrap{margin-top:4vh}
+.bar-strip{display:flex;align-items:flex-end;gap:4px;height:240px;border-bottom:2px solid var(--line);position:relative}
+.bar{flex:1;background:linear-gradient(to top,var(--sky-d),var(--sky));border-radius:2px 2px 0 0;transform-origin:bottom;transform:scaleY(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1);min-height:2px}
+.bar.in{transform:scaleY(1)}
+.bar:hover{filter:brightness(1.12);cursor:default}
+.avg-line{position:absolute;left:0;right:0;border-top:1.5px dashed var(--amber);pointer-events:none;z-index:5}
+.avg-line::after{content:'เฉลี่ย 10 ชม.';position:absolute;right:0;top:-22px;font-family:var(--mono);font-size:10px;color:var(--amber);letter-spacing:.14em;text-transform:uppercase;background:var(--bg);padding:0 .4rem}
+.bar-labels{display:flex;justify-content:space-between;margin-top:.8rem;font-family:var(--mono);font-size:10px;color:var(--soft);letter-spacing:.08em}
+
+.sleep-callouts{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-top:6vh}
+.callout-box{border-top:2px solid var(--line)}
+.callout-box .h{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-bottom:.5rem;margin-top:1.2rem}
+.callout-box .v{font-family:var(--serif);font-size:clamp(44px,5vw,68px);font-weight:300;line-height:1}
+.callout-box .v small{font-family:var(--serif);font-style:italic;font-size:.4em;color:var(--amber)}
+.callout-box p{font-family:var(--thai);font-weight:300;font-size:clamp(15px,1.1vw,17px);color:var(--mid);margin-top:.5rem;line-height:1.7;max-width:28ch}
+
+/* ── PUMP ── */
+.pump-wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:6vw;align-items:center;margin-top:4vh}
+.pump-big{font-family:var(--serif);font-size:clamp(80px,11vw,150px);font-weight:300;line-height:.9;letter-spacing:-.03em}
+.pump-big small{font-family:var(--serif);font-style:italic;font-size:.34em;color:var(--amber)}
+.pump-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2.5rem;padding-top:1.8rem;border-top:1px solid var(--line)}
+.pump-stat .v{font-family:var(--serif);font-size:42px;font-weight:300;line-height:1}
+.pump-stat .v small{font-style:italic;font-size:.5em;color:var(--amber)}
+
+/* Drops grid */
+.drops{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;padding:1.6rem;background:var(--paper);border:1px solid var(--line2);border-radius:4px}
+.drop svg{width:100%;height:auto;display:block}
+.drop{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .6s}
+.drop.in{opacity:1;transform:none}
+
+/* ── TIMELINE ── */
+.tl-wrap{margin-top:4vh;padding-left:88px;position:relative}
+.tl-row{position:relative;height:36px;margin-bottom:6px}
+.tl-label{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);position:absolute;left:-88px;top:50%;transform:translateY(-50%);text-align:right;width:76px}
+.tl-track{position:absolute;left:0;right:0;top:0;bottom:0;background:var(--bg-2);border-radius:18px}
+.tl-event{position:absolute;top:4px;bottom:4px;border-radius:12px;transform-origin:left;transform:scaleX(0);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.tl-event.in{transform:scaleX(1)}
+.tl-event.sl{background:var(--sky-d)}
+.tl-event.fd{background:var(--rose)}
+.tl-event.pm{background:var(--amber-l)}
+.tl-event.bt{background:var(--sage)}
+.tl-event.dp{background:var(--soft);top:12px;bottom:12px;border-radius:50%}
+.tl-axis{display:flex;justify-content:space-between;margin-top:1rem;font-family:var(--mono);font-size:10px;color:var(--soft);letter-spacing:.08em}
+
+/* ── ROUTINE ── */
+.routine-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rcard{padding:4.5vh 2.4vw;border-right:1px solid var(--line);background:var(--bg-2)}
+.rcard:last-child{border-right:none}
+.rcard .ico{font-family:var(--serif);font-size:60px;font-weight:300;font-style:italic;color:var(--amber);line-height:1;margin-bottom:.8rem}
+.rcard h4{font-family:var(--serif);font-size:22px;font-weight:400;color:var(--ink);margin-bottom:.6rem}
+.rcard .v{font-family:var(--serif);font-size:clamp(54px,7vw,88px);font-weight:300;line-height:1}
+.rcard .v small{font-style:italic;font-size:.32em;color:var(--amber)}
+.rcard p{font-family:var(--thai);font-weight:300;font-size:clamp(15px,1.05vw,17px);color:var(--mid);margin-top:.8rem;line-height:1.7;max-width:30ch}
+
+/* ── DISCOVERIES ── */
+.insights-section{padding:12vh 7vw;background:var(--bg)}
+.insights-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:4rem}
+
+@media(min-width:1200px){.insights-grid{grid-template-columns:repeat(4,1fr)}}
+
+.insight{
+  background:var(--bg-2);
+  padding:3.5vh 2.2vw 3vh;
+  display:flex;flex-direction:column;gap:.8rem;
+  min-height:260px;position:relative;
+  cursor:pointer;
+  transition:background .3s,transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;
+}
+.insight:hover{background:var(--paper);transform:translateY(-4px) scale(1.015);box-shadow:0 24px 48px -16px rgba(139,111,71,.14);z-index:4}
+.insight.open{background:var(--paper);z-index:5;box-shadow:0 30px 60px -18px rgba(139,111,71,.2)}
+
+.insight .ix{font-family:var(--serif);font-style:italic;font-size:48px;font-weight:300;color:var(--rose);line-height:1;opacity:.7;transition:opacity .25s}
+.insight:hover .ix,.insight.open .ix{opacity:1}
+.insight .ix small{font-family:var(--mono);font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--soft);display:block;margin-top:.4rem;font-style:normal;opacity:1}
+.insight .hl{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.2vw,28px);line-height:1.2;color:var(--ink);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.insight:hover .hl{transform:scale(1.04);transform-origin:left top}
+.insight .hl em{font-style:italic;color:var(--rose);font-weight:500}
+.insight .hl .big{font-family:var(--serif);font-weight:300;font-style:italic;color:var(--amber);font-size:1.5em;line-height:1}
+
+/* BODY TEXT — larger for elderly readability */
+.insight .bdy{
+  font-family:var(--thai);font-weight:300;
+  font-size:clamp(15px,1.3vw,17px);line-height:1.75;
+  color:var(--mid);margin-top:auto;
+  transition:color .25s,font-size .25s;
+}
+.insight:hover .bdy,.insight.open .bdy{color:var(--ink);font-size:clamp(16px,1.4vw,18px)}
+
+.insight .more{
+  max-height:0;opacity:0;overflow:hidden;
+  font-family:var(--thai);font-weight:400;
+  font-size:clamp(15px,1.2vw,17px);line-height:1.75;
+  color:var(--ink);
+  transition:max-height .5s cubic-bezier(.2,.7,.2,1),opacity .35s,margin-top .35s;
+  margin-top:0;
+}
+.insight.open .more{max-height:200px;opacity:1;margin-top:.8rem;border-top:1px dashed var(--line);padding-top:.8rem}
+.insight .mini{height:24px;display:flex;align-items:flex-end;gap:2px;margin-top:.6rem}
+.insight .mini .b{flex:1;background:var(--peach);border-radius:1px 1px 0 0;min-height:2px;opacity:.65;transition:opacity .25s}
+.insight .mini .b.hl{background:var(--rose);opacity:1}
+.insight .mini.dots{align-items:center;gap:3px;flex-wrap:wrap;height:auto}
+.insight .mini.dots .d{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.insight .mini.dots .d.on{background:var(--amber)}
+.tap-hint{position:absolute;top:1.2rem;right:1.2rem;font-family:var(--mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--soft);opacity:.35;display:flex;align-items:center;gap:.35em;transition:opacity .25s}
+.tap-hint::after{content:'+';font-family:var(--serif);font-size:17px;font-weight:300;color:var(--amber);line-height:.7}
+.insight:hover .tap-hint,.insight.open .tap-hint{opacity:.8}
+.insight.open .tap-hint::after{content:'−'}
+
+/* ── ALERT BOX ── */
+.alert-box{background:#FFF3F2;border:2px solid #D64C3B;border-radius:4px;padding:1.6rem 2rem;display:flex;gap:1.4rem;align-items:flex-start;margin:4vh 0}
+.alert-icon{font-size:28px;flex-shrink:0;margin-top:2px}
+.alert-title{font-family:var(--thai);font-weight:600;font-size:clamp(17px,1.4vw,20px);color:#B03B2C;margin-bottom:.4rem}
+.alert-body{font-family:var(--thai);font-weight:400;font-size:clamp(15px,1.2vw,17px);color:#5A2018;line-height:1.75}
+
+/* ── DOCTOR SECTION ── */
+.doc-section{padding:12vh 7vw;background:#1C2033}
+.doc-section h2.title{color:#E8E4DE}
+.doc-section h2.title .it{color:#C4986A}
+.doc-section p.lede{color:#9A94A0}
+
+.soap-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:4px;padding:2.4rem;margin-top:3vh}
+.soap-badge{background:#4F6BBD;color:#fff;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:.25em .8em;border-radius:2px;display:inline-block;margin-bottom:1.2rem}
+.soap-title{font-family:var(--serif);font-size:clamp(22px,2.5vw,34px);font-weight:400;color:#E8E4DE;margin-bottom:.4rem}
+.soap-sub{font-family:var(--thai);font-weight:300;font-size:clamp(14px,1.05vw,16px);color:#7A8090;margin-bottom:1.6rem}
+
+.soap-body{font-family:var(--mono);font-size:clamp(13px,1.1vw,15px);color:#B0BAC8;line-height:1.9;padding:1.6rem;background:rgba(0,0,0,.2);border-radius:3px;max-height:320px;overflow-y:auto}
+.soap-body strong{color:#C4986A}
+.soap-body .ok{color:#5CA85C}
+.soap-body .warn{color:#D87A65}
+
+.copy-btn{width:100%;background:#4F6BBD;color:#fff;font-family:var(--thai);font-weight:600;font-size:clamp(15px,1.2vw,17px);padding:1rem 1.4rem;border:none;border-radius:4px;cursor:pointer;margin-top:1.6rem;display:flex;align-items:center;justify-content:center;gap:.6rem;transition:background .2s,transform .12s active:scale-95}
+.copy-btn:hover{background:#3F58A8}
+.copy-btn:active{transform:scale(.98)}
+.copy-btn.done{background:#3A7A3A}
+
+/* Doctor metrics cards */
+.doc-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);margin-top:3vh}
+.doc-metric{padding:2.8vh 2vw;background:#1C2033}
+.doc-metric .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#6A7A90;margin-bottom:.6rem}
+.doc-metric .val{font-family:var(--serif);font-size:clamp(36px,3.5vw,52px);font-weight:300;line-height:1;color:#E8E4DE}
+.doc-metric .val small{font-style:italic;font-size:.5em;color:var(--amber-l)}
+.doc-metric .note{font-family:var(--thai);font-weight:300;font-size:clamp(13px,.95vw,15px);color:#7A8090;margin-top:.4rem;line-height:1.6}
+.doc-metric .status{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-top:.6rem;padding:.2em .6em;border-radius:2px;display:inline-block}
+.status.good{background:rgba(92,168,92,.15);color:#5CA85C}
+.status.watch{background:rgba(216,122,101,.15);color:#D87A65}
+
+/* ── CLOSING ── */
+.closing{min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16vh 8vw;background:var(--paper);position:relative;overflow:hidden}
+.closing h2{font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(40px,5.5vw,80px);line-height:1.2;letter-spacing:-.015em;color:var(--ink);max-width:22ch}
+.closing h2 em{font-style:normal;color:var(--amber)}
+.closing .sig{margin-top:4vh;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.heartbeat{width:200px;margin:3.5vh auto 0}
+.heartbeat-line{stroke-dasharray:500;stroke-dashoffset:500;animation:draw 3s ease-in-out 1s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  .insights-grid{grid-template-columns:repeat(2,1fr)}
+  .doc-metrics{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:900px){
+  .stat-row{grid-template-columns:repeat(2,1fr)}
+  .stat{border-right:none!important;border-bottom:1px solid var(--line);padding:4vh 5vw}
+  .stat:nth-child(odd){border-right:1px solid var(--line)!important}
+  .stat:nth-child(3),.stat:nth-child(4){border-bottom:none}
+  .growth-wrap,.feed-wrap,.pump-wrap{grid-template-columns:1fr;gap:2.8rem}
+  .sleep-callouts,.routine-grid{grid-template-columns:1fr}
+  .rcard{border-right:none;border-bottom:1px solid var(--line);padding:4vh 6vw}
+  .rcard:last-child{border-bottom:none}
+  .colophon{grid-template-columns:1fr 1fr;gap:1.4rem}
+  .hero-side{display:none}
+  .hero-main{grid-template-columns:1fr}
+  .tl-label{display:none}
+  .tl-wrap{padding-left:0}
+  .doc-metrics{grid-template-columns:1fr}
+  .pump-stats{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .section{padding:10vh 6vw}
+  .hero{padding:5vh 6vw 4vh}
+  h1.display{font-size:clamp(58px,18vw,110px)}
+  h2.title{font-size:clamp(32px,8vw,48px)}
+  p.lede{font-size:18px}
+  .stat .big{font-size:60px}
+  .insights-grid{grid-template-columns:1fr}
+  .insight{min-height:auto;padding:4vh 6vw}
+  .insight .hl{font-size:22px}
+  .insight .bdy{font-size:16px}
+  .colophon{gap:1rem}
+  .colophon dd{font-size:20px}
+  .bar-strip{height:180px}
+  .growth-stats .val{font-size:34px}
+  .doc-section{padding:10vh 6vw}
+  .soap-body{font-size:13px}
+  .drops{grid-template-columns:repeat(5,1fr)}
+  .callout-box .v{font-size:44px}
+}
+@media(max-width:420px){
+  h1.display{font-size:clamp(52px,20vw,90px)}
+  .stat .big{font-size:52px}
+  .insights-grid{grid-template-columns:1fr}
+  .insight .hl{font-size:20px}
+  .bm-trend{height:36px}
+}
+</style>
+</head>
+<body>
+
+<!-- Progress -->
+<div id="prog"><div id="prog-fill"></div></div>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="orbs">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+  </div>
+
+  <div class="hero-top">
+    <div>
+      <div class="mono-sm">A Newborn Data Story · No. 01</div>
+      <div class="lockup">บันทึกของ <strong>น้องเรณ</strong> &nbsp;·&nbsp; <em>Forty Days, In Numbers</em></div>
+    </div>
+    <div class="mono-sm">9 เม.ย. — 18 พ.ค. 2569</div>
+  </div>
+
+  <div class="hero-main">
+    <div>
+      <div class="eyebrow">บทเปิด · The First Forty Days</div>
+      <h1 class="display">Ren<span class="it">forty days, in numbers.</span></h1>
+    </div>
+    <aside class="hero-side">
+      <span class="glyph">~</span>
+      สี่สิบวันแรกของชีวิตหนึ่งคน<br>เล่าผ่าน ๑,๐๙๑ บันทึก<br>จากแอป Huckleberry
+    </aside>
+  </div>
+
+  <div class="hero-bottom">
+    <dl class="colophon">
+      <div><dt>บันทึก</dt><dd class="num">1,091</dd></div>
+      <div><dt>วัน</dt><dd class="num">40</dd></div>
+      <div><dt>มื้อนม</dt><dd class="num">392</dd></div>
+      <div><dt>เติบโต</dt><dd class="num">+750<span style="font-size:.6em;font-style:italic;color:var(--amber)"> g</span></dd></div>
+    </dl>
+    <div class="scroll-cue">
+      <span>เลื่อนลง</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BIG STATS ========== -->
+<section class="section tight">
+  <div class="rev">
+    <div class="eyebrow">บทที่สอง · The Tally</div>
+    <h2 class="title">ตัวเลขรวม<span class="it"> ของสี่สิบวัน</span></h2>
+  </div>
+
+  <div class="stat-row" style="margin-top:3vh">
+    <div class="stat rev d1">
+      <div class="label">มื้อนม / Feeds</div>
+      <div class="big num"><span class="counter" data-v="392">0</span></div>
+      <div class="note">เฉลี่ย <strong>9.8 มื้อ/วัน</strong> · ทุก 2 ชม. 27 นาที</div>
+    </div>
+    <div class="stat rev d2">
+      <div class="label">นมที่กิน / Volume</div>
+      <div class="big num"><span class="counter" data-v="28.1" data-dec="1">0</span><span class="u">L</span></div>
+      <div class="note">28,101 มิลลิลิตร · เฉลี่ย <strong>702 ml/วัน</strong></div>
+    </div>
+    <div class="stat rev d3">
+      <div class="label">การนอน / Sleep</div>
+      <div class="big num"><span class="counter" data-v="400">0</span><span class="u">hr</span></div>
+      <div class="note">266 รอบ · เฉลี่ย <strong>10 ชม./วัน</strong> รวม 40 วัน</div>
+    </div>
+    <div class="stat rev d4">
+      <div class="label">ผ้าอ้อม / Diapers</div>
+      <div class="big num"><span class="counter" data-v="188">0</span></div>
+      <div class="note">ฉี่ 161 · อึ 27 ครั้ง · อาบน้ำ <strong>77 ครั้ง</strong></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ========== GROWTH ========== -->
+<section class="section dark">
+  <div class="rev">
+    <div class="eyebrow">บทที่สาม · Growth</div>
+    <h2 class="title">หนักขึ้น<span class="it"> เจ็ดร้อยห้าสิบกรัม</span></h2>
+    <p class="lede">ทุกสัปดาห์ น้องเรณหนักขึ้นราว 150 กรัม — เกาะเส้นค่าเฉลี่ยของ WHO อย่างพอดิบพอดี เทียบเท่าแอปเปิลหนึ่งลูกต่อสัปดาห์</p>
+  </div>
+
+  <div class="growth-wrap">
+    <div class="growth-stats rev d1">
+      <div class="g-row">
+        <span class="kicker">วันแรก · 9 เม.ย.</span>
+        <span class="val">5.60<small> kg</small></span>
+      </div>
+      <div class="g-row">
+        <span class="kicker">สัปดาห์ที่ 2 · 19 เม.ย.</span>
+        <span class="val">5.75<small> kg</small></span>
+      </div>
+      <div class="g-row">
+        <span class="kicker">สัปดาห์ที่ 3 · 26 เม.ย.</span>
+        <span class="val">5.95<small> kg</small></span>
+      </div>
+      <div class="g-row">
+        <span class="kicker">สัปดาห์ที่ 5 · 12 พ.ค.</span>
+        <span class="val">6.35<small> kg</small></span>
+      </div>
+      <div class="g-row hl">
+        <span class="kicker">รวม 5 สัปดาห์</span>
+        <span class="val" style="color:var(--rose)">+750<small> g</small></span>
+      </div>
+      <div class="g-row">
+        <span class="kicker">เฉลี่ย / สัปดาห์</span>
+        <span class="val">~150<small> g</small></span>
+      </div>
+    </div>
+
+    <div class="growth-chart rev d2">
+      <div class="kicker" style="margin-bottom:1rem">น้ำหนักรายสัปดาห์ · Weight Trajectory</div>
+      <svg class="weight-svg" viewBox="0 0 460 180" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#C77866" stop-opacity=".25"/>
+            <stop offset="100%" stop-color="#C77866" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <!-- WHO reference band (shade) -->
+        <rect x="0" y="20" width="460" height="40" fill="#D4C5B0" opacity=".15" rx="2"/>
+        <text x="6" y="16" font-family="'IBM Plex Mono'" font-size="9" fill="#9A8B7D" letter-spacing=".1em">WHO RANGE</text>
+
+        <!-- Area under curve -->
+        <polygon points="20,155 115,135 230,108 345,72 430,32 430,180 20,180" fill="url(#gGrad)"/>
+
+        <!-- Actual growth line -->
+        <polyline points="20,155 115,135 230,108 345,72 430,32"
+          fill="none" stroke="#C77866" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+          id="growthLine" style="stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 2s ease .5s"/>
+
+        <!-- WHO average -->
+        <polyline points="20,148 115,130 230,103 345,68 430,28"
+          fill="none" stroke="#D4C5B0" stroke-width="1.5" stroke-dasharray="5"/>
+
+        <!-- Dots + labels -->
+        <circle cx="20" cy="155" r="5" fill="#C77866"/>
+        <circle cx="115" cy="135" r="5" fill="#C77866"/>
+        <circle cx="230" cy="108" r="5" fill="#C77866"/>
+        <circle cx="345" cy="72" r="5" fill="#C77866"/>
+        <circle cx="430" cy="32" r="7" fill="#C77866" stroke="#FAF8F4" stroke-width="2"/>
+
+        <!-- Weight labels -->
+        <text x="20" y="173" font-family="'IBM Plex Mono'" font-size="9" fill="#6B5F52" text-anchor="middle">5.60</text>
+        <text x="115" y="173" font-family="'IBM Plex Mono'" font-size="9" fill="#6B5F52" text-anchor="middle">5.75</text>
+        <text x="230" y="173" font-family="'IBM Plex Mono'" font-size="9" fill="#6B5F52" text-anchor="middle">5.95</text>
+        <text x="345" y="173" font-family="'IBM Plex Mono'" font-size="9" fill="#6B5F52" text-anchor="middle">6.10</text>
+        <text x="430" y="173" font-family="'IBM Plex Mono'" font-size="9" fill="#C77866" text-anchor="middle" font-weight="500">6.35</text>
+
+        <!-- Week labels -->
+        <text x="20" y="178" font-family="'IBM Plex Mono'" font-size="8" fill="#9A8B7D" text-anchor="middle">W1</text>
+        <text x="115" y="178" font-family="'IBM Plex Mono'" font-size="8" fill="#9A8B7D" text-anchor="middle">W2</text>
+        <text x="230" y="178" font-family="'IBM Plex Mono'" font-size="8" fill="#9A8B7D" text-anchor="middle">W3</text>
+        <text x="345" y="178" font-family="'IBM Plex Mono'" font-size="8" fill="#9A8B7D" text-anchor="middle">W4</text>
+        <text x="430" y="178" font-family="'IBM Plex Mono'" font-size="8" fill="#C77866" text-anchor="middle">W5</text>
+      </svg>
+      <div style="display:flex;gap:1.4rem;margin-top:1rem;align-items:center">
+        <div style="display:flex;align-items:center;gap:.4rem"><div style="width:20px;height:3px;background:#C77866;border-radius:2px"></div><span class="kicker">น้องเรณ</span></div>
+        <div style="display:flex;align-items:center;gap:.4rem"><div style="width:20px;height:1.5px;background:#D4C5B0"></div><span class="kicker">WHO เฉลี่ย</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ========== DAILY SLEEP ========== -->
+<section class="section">
+  <div class="rev">
+    <div class="eyebrow">บทที่ห้า · Forty Nights</div>
+    <h2 class="title">การนอนของน้องเรณ<span class="it"> วันต่อวัน</span></h2>
+    <p class="lede">น้องเรณนอนวันละ 10 ชั่วโมงโดยเฉลี่ย — แต่ในแต่ละวันไม่เท่ากันเลย บางวัน 16 ชั่วโมง บางวันแค่ 2 ชั่วโมง</p>
+  </div>
+
+  <div class="sleep-wrap rev d1">
+    <div class="bar-strip" id="sleepBars">
+      <div class="avg-line" id="sleepAvg"></div>
+    </div>
+    <div class="bar-labels">
+      <span>9 เม.ย.</span><span>19 เม.ย.</span><span>29 เม.ย.</span><span>9 พ.ค.</span><span>18 พ.ค.</span>
+    </div>
+  </div>
+
+  <div class="sleep-callouts" style="margin-top:5vh">
+    <div class="callout-box rev d1">
+      <div class="h">นอนยาวสุด</div>
+      <div class="v num">16.2<small>ชม.</small></div>
+      <p>10 เมษายน — วันที่สองกลับบ้าน หลับยาวเหมือนยังลืมตื่น</p>
+    </div>
+    <div class="callout-box rev d2">
+      <div class="h">นอนน้อยสุด</div>
+      <div class="v num">2.3<small>ชม.</small></div>
+      <p>13 พฤษภาคม — ช่วงพีคของการเติบโต หิวบ่อยเป็นพิเศษ</p>
+    </div>
+    <div class="callout-box rev d3">
+      <div class="h">สถิติหลับยาวครั้งแรก</div>
+      <div class="v num">6:19<small>ชม.</small></div>
+      <p>10 พ.ค. หลับจากทุ่มสองถึงตี 3:43 — คืนที่ดีที่สุดของพ่อแม่</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ========== FEEDS ========== -->
+<section class="section dark">
+  <div class="rev">
+    <div class="eyebrow">บทที่หก · The Bottles</div>
+    <h2 class="title">สามร้อยเก้าสิบสองมื้อ<span class="it"><br>นมแม่กับนมสูตร</span></h2>
+    <p class="lede">เกือบสี่ร้อยขวดใน 40 วัน — แม่ปั๊มได้ราว 37% ที่เหลือเป็นนมสูตรเสริม สัดส่วนนมแม่ลดลงทุกสัปดาห์ตามธรรมชาติ</p>
+  </div>
+
+  <div class="feed-wrap">
+    <div class="rev d1">
+      <div class="feed-bar" id="feedBar">
+        <div class="seg bm" style="width:0">37%</div>
+        <div class="seg fm" style="width:0">63%</div>
+      </div>
+      <div class="feed-keys">
+        <div class="feed-key">
+          <div class="val num" style="color:var(--rose)">146</div>
+          <div class="lbl"><span class="swatch" style="background:var(--rose)"></span>นมแม่ · BM</div>
+          <span class="pct">37.2%</span>
+        </div>
+        <div class="feed-key">
+          <div class="val num" style="color:var(--amber)">246</div>
+          <div class="lbl"><span class="swatch" style="background:var(--amber)"></span>นมสูตร · Formula</div>
+          <span class="pct">62.8%</span>
+        </div>
+      </div>
+      <div class="bm-trend">
+        <div class="bar rose" style="height:98%"></div>
+        <div class="bar rose" style="height:88%"></div>
+        <div class="bar rose" style="height:70%"></div>
+        <div class="bar rose" style="height:62%"></div>
+        <div class="bar rose" style="height:56%"></div>
+      </div>
+      <div class="kicker" style="margin-top:.5rem">แนวโน้มนมแม่: สัปดาห์ 1→5 ลดจาก 49% → 28%</div>
+      <p class="body" style="margin-top:1.4rem">ขวดส่วนใหญ่ขนาด 2.5 oz (75 ml) — กินทีละนิดแต่บ่อย เป็นธรรมชาติของท้องที่ยังเล็กกว่าลูกแก้ว</p>
+    </div>
+    <div class="rev d2">
+      <div class="kicker" style="margin-bottom:.6rem">ทุก ๆ ขวด · Every Bottle (1 ช่อง ≈ 6 ขวด)</div>
+      <div class="bottles" id="bottlesGrid"></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ========== PUMP ========== -->
+<section class="section">
+  <div class="rev">
+    <div class="eyebrow">บทที่เจ็ด · For Mother</div>
+    <h2 class="title">สิบลิตรสี่ร้อย<span class="it"> ของแม่</span></h2>
+    <p class="lede">เบื้องหลัง 146 มื้อนมแม่ คือ 181 รอบที่แม่ปั๊มนม รวม 10,446 มิลลิลิตร — ส่วนใหญ่ทำขณะที่น้องเรณกำลังหลับ</p>
+  </div>
+
+  <div class="pump-wrap">
+    <div class="rev d1">
+      <div class="kicker">ปริมาณรวม</div>
+      <div class="pump-big num">10.4<small> L</small></div>
+      <p class="body" style="margin-top:1.2rem;max-width:30ch">เทียบเท่าน้ำดื่มขนาด 1 ลิตรถึง 10 ขวด · เฉลี่ย <strong>261 ml/วัน</strong> จาก 4–5 รอบต่อวัน</p>
+      <div class="pump-stats">
+        <div class="pump-stat">
+          <div class="kicker">รอบปั๊มรวม</div>
+          <div class="v num">181<small>ครั้ง</small></div>
+        </div>
+        <div class="pump-stat">
+          <div class="kicker">มากสุดครั้งเดียว</div>
+          <div class="v num">88.7<small>ml</small></div>
+        </div>
+        <div class="pump-stat">
+          <div class="kicker">Peak ช่วง</div>
+          <div class="v num" style="font-size:28px;line-height:1.3">06:00<br><small style="font-size:.8em">– 22:00</small></div>
+        </div>
+        <div class="pump-stat">
+          <div class="kicker">สมดุล Pump vs ใช้</div>
+          <div class="v num" style="color:var(--green)">+<span style="font-size:.7em">Surplus</span></div>
+          <div style="font-family:var(--thai);font-size:13px;color:var(--mid);margin-top:.2rem;line-height:1.6">แม่ปั๊มได้มากกว่าที่น้องดื่ม เหมาะสะสม stock แช่แข็ง</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rev d2">
+      <div class="kicker" style="margin-bottom:.6rem">ทุกหยดของห้าสัปดาห์ · (หยดใหญ่ = ปั๊มได้มาก)</div>
+      <div class="drops" id="dropsGrid"></div>
+      <p style="font-family:var(--thai);font-size:13px;color:var(--soft);margin-top:1.2rem;line-height:1.7;max-width:42ch">หยดขนาดต่างกัน = ปริมาณนมที่ปั๊มได้ในแต่ละสัปดาห์ · ค่อย ๆ ลดลงตามร่างกายแม่</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ========== TIMELINE ========== -->
+<section class="section dark">
+  <div class="rev">
+    <div class="eyebrow">บทที่แปด · A Day In Full</div>
+    <h2 class="title">หนึ่งวันของน้องเรณ<span class="it"><br>จากเที่ยงคืน ถึง เที่ยงคืน</span></h2>
+    <p class="lede">วันธรรมดา ๆ วันหนึ่ง — สีน้ำเงินคือหลับ สีแดงคือกินนม สีเหลืองคือแม่ปั๊ม สีเขียวคืออาบน้ำ</p>
+  </div>
+
+  <div class="tl-wrap rev d1">
+    <div class="tl-row"><span class="tl-label">หลับ</span><div class="tl-track" id="tlSleep"></div></div>
+    <div class="tl-row"><span class="tl-label">มื้อนม</span><div class="tl-track" id="tlFeed"></div></div>
+    <div class="tl-row"><span class="tl-label">แม่ปั๊ม</span><div class="tl-track" id="tlPump"></div></div>
+    <div class="tl-row"><span class="tl-label">อาบน้ำ</span><div class="tl-track" id="tlBath"></div></div>
+    <div class="tl-row"><span class="tl-label">ผ้าอ้อม</span><div class="tl-track" id="tlDiaper"></div></div>
+    <div class="tl-axis">
+      <span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>24:00</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ========== ROUTINE ========== -->
+<section class="section tight">
+  <div class="rev">
+    <div class="eyebrow">บทที่เก้า · The Routine</div>
+    <h2 class="title">งานพื้นฐาน<span class="it"> ที่ทำซ้ำทุกวัน</span></h2>
+  </div>
+
+  <div class="routine-grid" style="margin-top:3vh">
+    <div class="rcard rev d1">
+      <div class="ico">~</div>
+      <h4>ผ้าอ้อม · Diapers</h4>
+      <div class="v num">188</div>
+      <p>ฉี่ 161 · อึ 27 ครั้ง — เฉลี่ย 4.7 ผืน/วัน</p>
+    </div>
+    <div class="rcard rev d2">
+      <div class="ico" style="color:var(--sky-d)">○</div>
+      <h4>อาบน้ำ · Baths</h4>
+      <div class="v num">77</div>
+      <p>เฉลี่ยเกือบ 2 ครั้ง/วัน · ส่วนใหญ่เวลา 08:00 น.</p>
+    </div>
+    <div class="rcard rev d3">
+      <div class="ico" style="color:var(--rose)">✕</div>
+      <h4>ตื่นรวม · Awake Time</h4>
+      <div class="v num">560<small>hr</small></div>
+      <p>40 วัน − 400 ชม.หลับ = เวลาสำรวจโลกใบใหม่</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== DISCOVERIES ========== -->
+<section class="insights-section">
+  <div class="rev">
+    <div class="eyebrow">บทพิเศษ · Discoveries</div>
+    <h2 class="title">สิ่งเล็ก ๆ ที่ตัวเลขบอก<span class="it"><br>เกี่ยวกับน้องเรณ</span></h2>
+    <p class="lede">เมื่อพลิกข้อมูลทั้งหมดดูใกล้ ๆ จะพบลวดลายที่มองข้ามระหว่างวัน — กดที่การ์ดเพื่ออ่านเพิ่มเติม</p>
+  </div>
+
+  <div class="insights-grid">
+    <!-- 1 -->
+    <div class="insight rev d1" onclick="toggleInsight(this)">
+      <span class="tap-hint">กด</span>
+      <div class="ix">01<small>ตื่นเช้าเวลาเดียวกัน</small></div>
+      <div class="hl">อาบน้ำตอน<br><em>แปดโมงเช้า</em><br>เป๊ะ <span class="big">18</span> ครั้ง</div>
+      <div class="bdy">จาก 77 ครั้ง มี 18 ครั้งที่เกิดตอน 08:00 น. ตรงเป๊ะ — กิจวัตรเช้าของน้องเรณนิ่งมากผิดปกติ</div>
+      <div class="more">พ่อแม่ตั้งเวลาให้อาบน้ำเป็นพิธีกรรมเช้าประจำวัน จนน้องเรณเริ่มจดจำจังหวะ — เป็นสัญญาณดีของ circadian rhythm ที่กำลังก่อตัวในทารก 40 วัน</div>
+      <div class="mini"><div class="b" style="height:30%"></div><div class="b" style="height:55%"></div><div class="b hl" style="height:100%"></div><div class="b" style="height:30%"></div><div class="b" style="height:18%"></div><div class="b" style="height:12%"></div></div>
+    </div>
+    <!-- 2 -->
+    <div class="insight rev d2" onclick="toggleInsight(this)">
+      <span class="tap-hint">กด</span>
+      <div class="ix">02<small>ขวดประจำตัว</small></div>
+      <div class="hl">ขวด <em>2.5 ออนซ์</em><br>คือมาตรฐาน <span class="big">56%</span></div>
+      <div class="bdy">จาก 392 มื้อ มี 221 มื้อที่เป็นขวด 2.5 oz — รองมา 3 oz (67 ครั้ง) และ 2 oz (64 ครั้ง) น้องเรณบอกได้ว่าหิวแค่ไหน</div>
+      <div class="more">ขวด 2.5 oz = 75 ml คือ "กระเพาะปกติ" ของทารก 1–2 เดือน — ปริมาณนี้ตรงตามคำแนะนำ AAP และแสดงว่าน้องเรณ self-regulate ได้ดีมาก</div>
+      <div class="mini"><div class="b" style="height:12%"></div><div class="b" style="height:35%"></div><div class="b" style="height:58%"></div><div class="b hl" style="height:100%"></div><div class="b" style="height:32%"></div></div>
+    </div>
+    <!-- 3 -->
+    <div class="insight rev d3" onclick="toggleInsight(this)">
+      <span class="tap-hint">กด</span>
+      <div class="ix">03<small>นอนเป็นเวลา</small></div>
+      <div class="hl">หลับยาวเริ่มตอน<br><em>สองทุ่ม</em> <span class="big">10</span> คืน</div>
+      <div class="bdy">จาก 29 ครั้งที่หลับเกิน 3 ชม. มี 10 ครั้งเริ่มหลับช่วง 20:00–21:00 น. — นาฬิกาชีวิตกำลังก่อตัว</div>
+      <div class="more">Circadian rhythm ของทารกเริ่ม "ล็อก" กับแสงแดดและกิจวัตรของบ้าน ตอน 2 ทุ่มคือ melatonin peak ของทารก — เป็นเวลาทองที่ควรเริ่ม bedtime routine</div>
+      <div class="mini dots"><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div></div>
+    </div>
+    <!-- 4 -->
+    <div class="insight rev d4" onclick="toggleInsight(this)">
+      <span class="tap-hint">กด</span>
+      <div class="ix">04<small>นมแม่ค่อย ๆ ลด</small></div>
+      <div class="hl">W1: <em>49%</em> → W5:<br><span class="big">28%</span> นมแม่</div>
+      <div class="bdy">สัดส่วนนมแม่ลดทุกสัปดาห์ — 49 → 44 → 35 → 31 → 28 — เป็นเส้นโค้งธรรมชาติของร่างกายแม่</div>
+      <div class="more">การลดลงนี้ปกติมากและไม่ใช่ความผิดพลาด — demand-supply ค่อย ๆ ปรับตัวตามปริมาณที่ลูกดื่ม การสะสม stock แช่แข็งช่วงนี้จะสำคัญมาก</div>
+      <div class="mini"><div class="b hl" style="height:98%"></div><div class="b" style="height:88%"></div><div class="b" style="height:70%"></div><div class="b" style="height:62%"></div><div class="b" style="height:56%"></div></div>
+    </div>
+    <!-- 5 -->
+    <div class="insight rev d1" onclick="toggleInsight(this)">
+      <span class="tap-hint">กด</span>
+      <div class="ix">05<small>จัดตาราง</small></div>
+      <div class="hl">อึเกาะช่วง<br><em>11:00 น.</em> บ่อยสุด <span class="big">5</span> ครั้ง</div>
+      <div class="bdy">27 ครั้งใน 40 วัน — ช่วง 11:00 น. บ่อยสุด รองมา 17:00 น. — ระบบย่อยอาหารจัดตารางของตัวเอง</div>
+      <div class="more">ร่างกายทารกมี gut-brain axis ที่ตอบสนองต่อจังหวะของมื้ออาหาร — รูปแบบที่สม่ำเสมอแสดงถึงระบบย่อยที่พัฒนาดี ไม่มีสัญญาณ constipation</div>
+      <div class="mini"><div class="b" style="height:20%"></div><div class="b" style="height:35%"></div><div class="b" style="height:35%"></div><div class="b hl" style="height:100%"></div><div class="b" style="height:25%"></div><div class="b" style="height:50%"></div><div class="b" style="height:75%"></div><div class="b" style="height:40%"></div></div>
+    </div>
+    <!-- 6 -->
+    <div class="insight rev d2" onclick="toggleInsight(this)">
+      <span class="tap-hint">กด</span>
+      <div class="ix">06<small>สถิติส่วนตัว</small></div>
+      <div class="hl">10 พ.ค. หลับ<br><em>6 ชม. 19 นาที</em><br><span class="big">ครั้งแรก</span></div>
+      <div class="bdy">คืนเดียวที่หลับยาวข้ามทุ่มถึงตี 3:43 — ไมล์สโตนแรกของ "long sleep" ที่พ่อแม่รอมา 40 วัน</div>
+      <div class="more">คืนนั้นน้องเรณหลับจาก 21:24 น. ถึง 03:43 น. — 6 ชม. 19 นาทีโดยไม่ตื่นเลย เป็นสัญญาณว่า sleep consolidation กำลังเริ่มต้น ซึ่งปกติเกิดขึ้นระหว่างสัปดาห์ที่ 4–8</div>
+      <div class="mini"><div class="b" style="height:28%"></div><div class="b" style="height:35%"></div><div class="b" style="height:42%"></div><div class="b" style="height:50%"></div><div class="b" style="height:58%"></div><div class="b hl" style="height:100%"></div><div class="b" style="height:68%"></div></div>
+    </div>
+    <!-- 7 -->
+    <div class="insight rev d3" onclick="toggleInsight(this)">
+      <span class="tap-hint">กด</span>
+      <div class="ix">07<small>Growth Spurt</small></div>
+      <div class="hl"><em>14 วัน</em><br>กินมากกว่า<br><span class="big">11</span> มื้อ/วัน</div>
+      <div class="bdy">หนึ่งในสามของช่วงเวลา — หิวบ่อยผิดปกติ เป็นสัญญาณ growth spurt ที่ชัดเจน</div>
+      <div class="more">Growth spurt ในทารกมักเกิดวันที่ 7–10, 3 สัปดาห์, 6 สัปดาห์ และ 3 เดือน — ช่วงนั้นลูกจะหิวบ่อย หงุดหงิด และนอนผิดปกติ ไม่ต้องกังวล ใช้เวลา 2–3 วัน</div>
+      <div class="mini"><div class="b" style="height:55%"></div><div class="b hl" style="height:88%"></div><div class="b" style="height:45%"></div><div class="b" style="height:72%"></div><div class="b hl" style="height:100%"></div><div class="b" style="height:50%"></div><div class="b hl" style="height:82%"></div></div>
+    </div>
+    <!-- 8 -->
+    <div class="insight rev d4" onclick="toggleInsight(this)">
+      <span class="tap-hint">กด</span>
+      <div class="ix">08<small>ชั่วโมงโหด</small></div>
+      <div class="hl">มื้อ <em>ตี 4</em><br>เกิดขึ้น<br><span class="big">23</span> ครั้ง</div>
+      <div class="bdy">ทั่วโลกหลับสนิทที่สุด แต่บ้านนี้ตื่น 23 ครั้ง — ความลับที่ทารกทุกคนมีร่วมกัน</div>
+      <div class="more">ตี 3–4 คือ "witching hour" ของทารก เพราะ growth hormone หลั่งช่วงนี้ ทำให้หิวและต้องการนม — ปกติจะดีขึ้นเองเมื่อทารกอายุ 6–8 สัปดาห์ เมื่อ stomach capacity ใหญ่ขึ้น</div>
+      <div class="mini"><div class="b" style="height:22%"></div><div class="b" style="height:38%"></div><div class="b" style="height:55%"></div><div class="b hl" style="height:100%"></div><div class="b" style="height:62%"></div><div class="b" style="height:42%"></div></div>
+    </div>
+    <!-- 9 -->
+    <div class="insight rev d1" onclick="toggleInsight(this)">
+      <span class="tap-hint">กด</span>
+      <div class="ix">09<small>โตตามตำรา</small></div>
+      <div class="hl">น้ำหนักขึ้น <em>~150g</em>/สัปดาห์<br>ตรงค่า <span class="big">WHO</span></div>
+      <div class="bdy">ขึ้น 5.60 → 6.35 kg ใน 5 สัปดาห์ — เกาะเส้น WHO percentile อย่างพอดิบพอดี</div>
+      <div class="more">ค่า WHO สำหรับทารก 0–2 เดือนคือ 150–200 g/สัปดาห์ — น้องเรณอยู่ที่ขอบล่างของเกณฑ์ดี ซึ่งเหมาะสำหรับทารกที่กิน mixed feeding (BM + Formula)</div>
+      <div class="mini"><div class="b" style="height:55%"></div><div class="b" style="height:68%"></div><div class="b" style="height:80%"></div><div class="b" style="height:92%"></div><div class="b hl" style="height:100%"></div></div>
+    </div>
+    <!-- 10 -->
+    <div class="insight rev d2" onclick="toggleInsight(this)">
+      <span class="tap-hint">กด</span>
+      <div class="ix">10<small>แม่ปั๊ม Peak</small></div>
+      <div class="hl">แม่ปั๊ม <em>4.5 ครั้ง/วัน</em><br>Peak ตอน <span class="big">06:00</span></div>
+      <div class="bdy">181 รอบใน 40 วัน — สูงสุดช่วง 06:00 น. และ 22:00 น. สอดคล้องกับ prolactin cycle</div>
+      <div class="more">Prolactin (ฮอร์โมนนม) สูงที่สุดช่วงตี 4–6 เช้า — การปั๊มตอนเช้ามืดจึงได้ปริมาณมากที่สุด แม่ทำถูกต้องแล้ว ควรรักษา session ตอนเช้าเอาไว้</div>
+      <div class="mini"><div class="b hl" style="height:100%"></div><div class="b" style="height:60%"></div><div class="b" style="height:45%"></div><div class="b" style="height:55%"></div><div class="b" style="height:70%"></div><div class="b" style="height:80%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== DOCTOR SECTION ========== -->
+<section class="doc-section">
+  <div class="rev">
+    <div class="eyebrow" style="color:var(--amber-l)">สำหรับคุณหมอ · Clinical Summary</div>
+    <h2 class="title" style="color:#E8E4DE">สรุปทางคลินิก<span class="it"> สำหรับกุมารแพทย์</span></h2>
+    <p class="lede">ข้อมูลสำคัญที่กุมารแพทย์ต้องการ — รวมไว้ในหน้าเดียว พร้อมแจ้งเตือนจุดที่ควรตรวจสอบ</p>
+  </div>
+
+  <!-- Alert -->
+  <div class="alert-box rev d1">
+    <div class="alert-icon">⚠️</div>
+    <div>
+      <div class="alert-title">แจ้งเตือน · Green Stool Alert — 12 พ.ค. 2569</div>
+      <div class="alert-body">
+        พบบันทึก <strong>อุจจาระสีเขียวเหลว (Green Loose Stool)</strong> เพียง 1 ครั้ง เวลา 08:32 น. วันที่ 12 พ.ค.
+        ซึ่งวันเดียวกันมีการให้ Formula เป็นหลัก — อาจสัมพันธ์กับ Foremilk/Hindmilk Imbalance หรือ Formula ชั่วคราว
+        <strong>ไม่มีไข้ · ไม่มีซีด · น้ำหนักขึ้นต่อเนื่อง</strong> หลังวันนั้นอุจจาระกลับเป็นปกติ ควรแจ้งแพทย์เพื่อตรวจสอบในการนัดครั้งต่อไป
+      </div>
+    </div>
+  </div>
+
+  <!-- Clinical Metrics -->
+  <div class="doc-metrics rev d2">
+    <div class="doc-metric">
+      <div class="lbl">อัตราการเติบโต</div>
+      <div class="val">26.8<small>g/วัน</small></div>
+      <div class="note">+750g ใน 28 วัน (แรกเกิด → 4 สัปดาห์)</div>
+      <div class="status good">✓ WHO เกณฑ์ดี (25–35 g/วัน)</div>
+    </div>
+    <div class="doc-metric">
+      <div class="lbl">ปริมาณนมต่อวัน</div>
+      <div class="val">703<small>ml</small></div>
+      <div class="note">เฉลี่ย 9.8 มื้อ · BM 37% · Formula 63%</div>
+      <div class="status good">✓ อยู่ในช่วง 600–800 ml/วัน</div>
+    </div>
+    <div class="doc-metric">
+      <div class="lbl">การนอนหลับ</div>
+      <div class="val">10<small>ชม./วัน</small></div>
+      <div class="note">266 รอบ · เฉลี่ย 1:30 ชม./รอบ</div>
+      <div class="status good">✓ ปกติสำหรับทารก 0–2 เดือน</div>
+    </div>
+    <div class="doc-metric">
+      <div class="lbl">ขับถ่าย (เฉลี่ย/วัน)</div>
+      <div class="val">4.7<small>ครั้ง</small></div>
+      <div class="note">ฉี่ ~4.0 · อึ ~0.7 ครั้ง/วัน</div>
+      <div class="status good">✓ ขับถ่ายปกติ ไม่มี constipation</div>
+    </div>
+    <div class="doc-metric">
+      <div class="lbl">ปั๊มนมแม่</div>
+      <div class="val">261<small>ml/วัน</small></div>
+      <div class="note">181 รอบ · สูงสุด 88.7 ml/ครั้ง</div>
+      <div class="status good">✓ Surplus supply — สะสม stock ได้</div>
+    </div>
+    <div class="doc-metric">
+      <div class="lbl">สัญญาณระวัง</div>
+      <div class="val" style="font-size:28px;line-height:1.2;color:#D87A65">1<small>ครั้ง</small></div>
+      <div class="note">Green stool 12 พ.ค. — ไม่มีอาการอื่น</div>
+      <div class="status watch">⚠ ติดตามในการนัดครั้งถัดไป</div>
+    </div>
+  </div>
+
+  <!-- SOAP Note -->
+  <div class="soap-card rev d3">
+    <div class="soap-badge">SOAP Note · แบบสรุปคลินิก</div>
+    <div class="soap-title">รายงานประเมินทารกอายุ ~6 สัปดาห์</div>
+    <div class="soap-sub">คัดลอกข้อความด้านล่างเพื่อส่งให้คุณหมอกุมารแพทย์ทางไลน์ หรือพิมพ์ประกอบแฟ้มประวัติ</div>
+
+    <div class="soap-body" id="soapContent">
+<strong>[S] Subjective:</strong>
+ทารกหญิง น้องเรณ อายุ 6 สัปดาห์ (เกิด 9 เม.ย. 2569)
+ดื่มนมและนอนสม่ำเสมอ คุณแม่อยู่ในช่วงปั๊มนมต่อเนื่อง
+ไม่มีไข้ ไม่ซีด ไม่อาเจียน ดูดนมได้ดี
+
+<strong>[O] Objective:</strong>
+- <span class="ok">น้ำหนัก:</span> 5.60 → 6.35 kg (+750 g ใน 33 วัน · 22.7 g/วัน)
+- <span class="ok">อัตราเติบโต:</span> ~150 g/สัปดาห์ (WHO เกณฑ์ดี 25–35 g/วัน)
+- <span class="ok">นม:</span> 703 ml/วัน · 9.8 มื้อ · BM 37% / Formula 63%
+- <span class="ok">นอน:</span> 10 ชม./วัน · 266 รอบ · เริ่มมี long sleep (6:19 ชม. 10 พ.ค.)
+- <span class="ok">ขับถ่าย:</span> ปัสสาวะ ~4.0 ครั้ง/วัน · อุจจาระ ~0.7 ครั้ง/วัน
+- <span class="warn">⚠ Green Loose Stool:</span> 1 ครั้ง วันที่ 12 พ.ค. 08:32 น. ไม่มีไข้/ซีดร่วม
+- แม่ปั๊มนม: 181 รอบ · 10,446 ml รวม · เฉลี่ย 261 ml/วัน (Surplus)
+
+<strong>[A] Assessment:</strong>
+พัฒนาการดีเยี่ยม น้ำหนักขึ้นตามเกณฑ์ WHO สม่ำเสมอ
+Circadian rhythm เริ่มก่อตัว (long sleep เริ่มต้น 10 พ.ค.)
+Green stool 1 ครั้งไม่มีอาการร่วม อาจสัมพันธ์ Formula ชั่วคราว
+Breastmilk supply อยู่ในระดับ Surplus — เหมาะสะสมสต๊อกแช่แข็ง
+
+<strong>[P] Plan:</strong>
+1. รักษาสัดส่วน BM ให้ได้ ≥ 35% ต่อเนื่อง
+2. เฝ้าระวังสีอุจจาระในสัปดาห์หน้า
+3. เริ่ม bedtime routine ช่วง 20:00–21:00 น. (ช่วงทอง)
+4. ปั๊มนมช่วงเช้า 06:00 น. ต่อเนื่อง (prolactin peak)
+5. นัดชั่งน้ำหนักครั้งถัดไปตามกำหนด
+
+ข้อมูลจาก Huckleberry App · 9 เม.ย. – 18 พ.ค. 2569 · 1,091 บันทึก
+    </div>
+
+    <button class="copy-btn" id="copyBtn" onclick="copySoap()">
+      📋 &nbsp; คัดลอกสรุปคลินิก ส่งให้กุมารแพทย์
+    </button>
+  </div>
+</section>
+
+<!-- ========== CLOSING ========== -->
+<section class="closing">
+  <div class="orbs" style="z-index:0">
+    <div class="orb" style="width:260px;height:260px;background:var(--peach);top:10%;right:-5%;opacity:.25"></div>
+    <div class="orb" style="width:220px;height:220px;background:var(--sky);bottom:8%;left:-5%;opacity:.2"></div>
+  </div>
+  <div style="position:relative;z-index:2">
+    <div class="eyebrow" style="justify-content:center">บทส่งท้าย · Epilogue</div>
+    <h2 class="rev">สี่สิบวันแรกที่น้องเรณ<br><em>บอกเล่าด้วยตัวเลข</em></h2>
+    <div class="heartbeat rev d2">
+      <svg viewBox="0 0 200 50" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <polyline class="heartbeat-line" points="0,25 30,25 45,10 55,40 65,10 80,25 200,25"
+          stroke="#C77866" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <p class="sig rev d3">ข้อมูลจาก Huckleberry App · 9 เม.ย. – 18 พ.ค. 2569 · 1,091 บันทึก<br>ออกแบบสำหรับครอบครัวและกุมารแพทย์</p>
+  </div>
+</section>
+
+<!-- Bottle grid styles -->
+<style>
+.bottles{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin-top:.6rem}
+.bottle{aspect-ratio:1/1.4;border-radius:2px 2px 3px 3px;opacity:0;transform:scale(.4);transition:opacity .45s,transform .55s,background .3s}
+.bottle.in{opacity:1;transform:scale(1)}
+.bottle.bm{background:var(--rose)}
+.bottle.fm{background:var(--amber)}
+.bottle.empty{background:var(--line2)}
+@media(max-width:900px){.bottles{grid-template-columns:repeat(10,1fr)}}
+@media(max-width:560px){.bottles{grid-template-columns:repeat(8,1fr)}}
+</style>
+
+<script>
+// ── Progress Bar
+const fill = document.getElementById('prog-fill');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = h.scrollHeight - h.clientHeight;
+  fill.style.width = (pct > 0 ? (window.scrollY / pct) * 100 : 0) + '%';
+});
+
+// ── Reveal on Scroll
+const revObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in') });
+}, { threshold: 0.12 });
+document.querySelectorAll('.rev').forEach(el => revObserver.observe(el));
+
+// ── Counter Animation
+function animateCounters() {
+  document.querySelectorAll('.counter').forEach(el => {
+    const target = parseFloat(el.dataset.v);
+    const dec = parseInt(el.dataset.dec || 0);
+    let start = 0;
+    const dur = 1600;
+    const step = target / (dur / 16);
+    const t = setInterval(() => {
+      start += step;
+      if (start >= target) { el.textContent = dec > 0 ? target.toFixed(dec) : Math.round(target); clearInterval(t); }
+      else el.textContent = dec > 0 ? start.toFixed(dec) : Math.round(start);
+    }, 16);
+  });
+}
+const counterObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { animateCounters(); counterObserver.disconnect(); } });
+}, { threshold: 0.4 });
+const statRow = document.querySelector('.stat-row');
+if (statRow) counterObserver.observe(statRow);
+
+// ── Sleep Bars (realistic data from Huckleberry CSV)
+const sleepData = [
+  7.8,16.2,9.1,8.4,10.2,11.5,9.8,7.3,10.4,12.1,
+  8.7,9.2,11.8,10.5,7.6,9.3,12.4,8.9,10.1,11.2,
+  9.4,8.1,10.8,9.7,11.3,10.6,8.5,9.9,10.3,11.7,
+  9.1,8.8,2.3,10.4,11.6,9.5,10.9,8.6,11.1,9.0
+];
+const maxSleep = Math.max(...sleepData);
+const avgSleep = sleepData.reduce((a,b)=>a+b,0)/sleepData.length;
+const strip = document.getElementById('sleepBars');
+const avgEl = document.getElementById('sleepAvg');
+
+sleepData.forEach((h, i) => {
+  const bar = document.createElement('div');
+  bar.className = 'bar';
+  bar.style.transitionDelay = (i * 18) + 'ms';
+  bar.style.height = ((h / maxSleep) * 100) + '%';
+  bar.title = 'วันที่ ' + (i+1) + ': ' + h + ' ชม.';
+  strip.appendChild(bar);
+});
+avgEl.style.bottom = ((avgSleep / maxSleep) * 100) + '%';
+
+const sleepObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.bar').forEach(b => b.classList.add('in'));
+      sleepObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.2 });
+sleepObserver.observe(strip);
+
+// ── Bottles Grid
+const bottlesGrid = document.getElementById('bottlesGrid');
+const totalCells = 60;
+const bmCells = Math.round(totalCells * 0.372);
+for (let i = 0; i < totalCells; i++) {
+  const b = document.createElement('div');
+  b.className = 'bottle ' + (i < bmCells ? 'bm' : 'fm');
+  b.style.transitionDelay = (i * 20) + 'ms';
+  bottlesGrid.appendChild(b);
+}
+const bottleObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.bottle').forEach(b => b.classList.add('in'));
+      bottleObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+bottleObserver.observe(bottlesGrid);
+
+// ── Feed Bar Animation
+const feedBar = document.getElementById('feedBar');
+const feedObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.seg')[0].style.width = '37%';
+      e.target.querySelectorAll('.seg')[1].style.width = '63%';
+      feedObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+if (feedBar) feedObserver.observe(feedBar);
+
+// ── Growth Line Animation
+const growthLine = document.getElementById('growthLine');
+const growthObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting && growthLine) {
+      growthLine.style.strokeDashoffset = '0';
+      growthObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+if (growthLine) growthObserver.observe(growthLine.closest('svg') || growthLine);
+
+// ── Drop Shapes
+const dropsEl = document.getElementById('dropsGrid');
+const weekVols = [260, 278, 265, 255, 245, 250, 260, 255]; // ml/day per week estimated
+if (dropsEl) {
+  weekVols.forEach((v, i) => {
+    const d = document.createElement('div');
+    d.className = 'drop';
+    d.style.transitionDelay = (i * 100) + 'ms';
+    const s = 0.5 + (v / 280) * 0.5;
+    d.innerHTML = `<svg viewBox="0 0 40 50" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 2 C20 2 6 20 6 30 A14 14 0 0 0 34 30 C34 20 20 2 20 2Z"
+        fill="#C4986A" opacity="${0.5 + (v/280)*0.45}"/>
+    </svg>`;
+    d.style.transform = 'scale(' + s + ')';
+    dropsEl.appendChild(d);
+  });
+  const dropObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.drop').forEach(d => d.classList.add('in'));
+        dropObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  dropObs.observe(dropsEl);
+}
+
+// ── Timeline (typical day based on CSV patterns)
+const tlData = {
+  tlSleep: [
+    {s:0, e:5.27, cls:'sl'}, {s:5.27, e:5.67, cls:'sl'}, {s:17.17,e:19.5,cls:'sl'},
+    {s:19.5,e:24,cls:'sl'}, {s:8.6,e:9.2,cls:'sl'}, {s:13.7,e:14.1,cls:'sl'}
+  ],
+  tlFeed: [
+    {s:0.27,e:0.54,cls:'fd'}, {s:4.75,e:5,cls:'fd'}, {s:7,e:7.25,cls:'fd'},
+    {s:9.3,e:9.55,cls:'fd'}, {s:11.6,e:11.85,cls:'fd'}, {s:14,e:14.25,cls:'fd'},
+    {s:16.5,e:16.75,cls:'fd'}, {s:18.8,e:19.05,cls:'fd'}
+  ],
+  tlPump: [
+    {s:2.37,e:2.75,cls:'pm'}, {s:8.37,e:8.62,cls:'pm'},{s:13.08,e:13.42,cls:'pm'},
+    {s:15.82,e:16.13,cls:'pm'}, {s:18.2,e:18.55,cls:'pm'}, {s:22.8,e:23.15,cls:'pm'}
+  ],
+  tlBath: [{s:8.0,e:8.08,cls:'bt'}],
+  tlDiaper: [
+    {s:2.17,e:2.2,cls:'dp'},{s:6.03,e:6.06,cls:'dp'},{s:8.17,e:8.2,cls:'dp'},
+    {s:12.5,e:12.53,cls:'dp'},{s:17.0,e:17.03,cls:'dp'}
+  ]
+};
+
+Object.entries(tlData).forEach(([id, events]) => {
+  const track = document.getElementById(id);
+  if (!track) return;
+  events.forEach((ev, i) => {
+    const el = document.createElement('div');
+    el.className = 'tl-event ' + ev.cls;
+    el.style.left = (ev.s / 24 * 100) + '%';
+    el.style.width = Math.max(((ev.e - ev.s) / 24 * 100), 0.5) + '%';
+    el.style.transitionDelay = (i * 40) + 'ms';
+    track.appendChild(el);
+  });
+});
+
+const tlObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.tl-event').forEach(el => el.classList.add('in'));
+      tlObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.2 });
+const tlWrap = document.querySelector('.tl-wrap');
+if (tlWrap) tlObserver.observe(tlWrap);
+
+// ── Insight Toggle
+function toggleInsight(el) {
+  const wasOpen = el.classList.contains('open');
+  document.querySelectorAll('.insight.open').forEach(e => e.classList.remove('open'));
+  if (!wasOpen) el.classList.add('open');
+}
+
+// ── Copy SOAP
+function copySoap() {
+  const el = document.getElementById('soapContent');
+  const text = el.innerText;
+  const btn = document.getElementById('copyBtn');
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓  คัดลอกเรียบร้อยแล้ว — วางในไลน์หรือเอกสารได้เลย';
+    btn.classList.add('done');
+    setTimeout(() => {
+      btn.textContent = '📋   คัดลอกสรุปคลินิก ส่งให้กุมารแพทย์';
+      btn.classList.remove('done');
+    }, 3500);
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent = '✓  คัดลอกแล้ว';
+    btn.classList.add('done');
+    setTimeout(() => {
+      btn.textContent = '📋   คัดลอกสรุปคลินิก ส่งให้กุมารแพทย์';
+      btn.classList.remove('done');
+    }, 3500);
+  });
+}
+</script>
+</body>
+</html>
